@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>위험도 지도 서비스</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@7.4.0/ol.css">
+    <script src="https://cdn.jsdelivr.net/npm/ol@7.4.0/dist/ol.js"></script>
+    <link rel="stylesheet" th:href="@{/css/map.css}">
+</head>
+<body>
+
+<!--검색-->
+<div class="search-box" style="position: absolute; top: 20px; right: 20px; z-index: 1000;">
+    <input type="text" id="searchAddr" placeholder="주소 입력 (예: 정자동)">
+    <button onclick="searchAddress()">검색</button>
+</div>
+
+<!--기본 2로-->
+<!--인구 가중치 비례 식? 다시-->
+<!--히트맵 색깔-->
+<!--히트맵 2개로-->
+<!--히트맵 버튼 -->
+<div class="map-controls">
+    <h4>데이터 필터</h4>
+
+    <label>
+        <input type="checkbox" onchange="toggleGridPolygon(this.checked)">위험도 격자 보기
+    </label><br/>
+
+    <label>
+        <input type="checkbox" onchange="togglePoints('cctv', this.checked)">CCTV
+    </label><br/>
+
+    <label>
+        <input type="checkbox" onchange="togglePoints('police', this.checked)">경찰서
+    </label><br/>
+
+    <label>
+        <input type="checkbox" onchange="togglePoints('light', this.checked)">가로등
+    </label>
+</div>
+
+<!--클릭 팝업-->
+<div id="popup" class="ol-popup">
+    <div id="popup-content"></div>
+</div>
+
+
+<div id="map"></div>
+
+<script th:src="@{/js/map.js}"></script>
+</body>
+</html>
